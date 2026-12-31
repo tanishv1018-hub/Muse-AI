@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 447" width="1200" height="447" role="img" aria-labelledby="title desc">
+  <title id="title">Muse image creation and refinement workflow</title>
+  <desc id="desc">A user prompt becomes a one-step Agent plan. Muse validates the proposed model, pins the endpoint, and asks for approval. After checking the approval target, fal generates or edits one image. Muse renders the result inline. A follow-up reuses the conversation and previous image artifact to draft the next plan.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .title { font-size: 31px; font-weight: 750; fill: #102039; }
+      .subtitle { font-size: 16px; fill: #475569; }
+      .label { font-size: 21px; font-weight: 720; fill: #14233a; }
+      .detail { font-size: 16px; fill: #3d4c64; }
+      .step { font-size: 14px; font-weight: 760; text-anchor: middle; }
+      .wire { fill: none; stroke: #576e89; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .loop { fill: none; stroke: #7351a8; stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linecap: round; stroke-linejoin: round; }
+      .icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#576e89" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#7351a8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="445" rx="24" fill="#f8fafc" stroke="#aebdce" stroke-width="2"/>
+  <text x="38" y="47" class="title">From prompt to refinement</text>
+  <text x="38" y="74" class="subtitle">Each image starts with a reviewed plan. Follow-ups reuse the previous result.</text>
+
+  <g aria-hidden="true">
+    <path class="wire" d="M286 169H326" marker-end="url(#arrow)"/>
+    <path class="wire" d="M578 169H618" marker-end="url(#arrow)"/>
+    <path class="wire" d="M870 169H910" marker-end="url(#arrow)"/>
+    <path class="wire" d="M1039 226V282" marker-end="url(#arrow)"/>
+    <path class="wire" d="M912 342H872" marker-end="url(#arrow)"/>
+    <path class="wire" d="M620 342H580" marker-end="url(#arrow)"/>
+    <path class="loop" d="M328 342H288" marker-end="url(#loop-arrow)"/>
+    <path class="loop" d="M161 287V229" marker-end="url(#loop-arrow)"/>
+  </g>
+
+  <!-- 01 Frontend prompt -->
+  <rect x="36" y="112" width="250" height="114" rx="16" fill="#e8f2ff" stroke="#709ed1" stroke-width="1.5"/>
+  <rect x="52" y="127" width="34" height="26" rx="8" fill="#d1e5ff"/>
+  <text x="69" y="145" class="step" fill="#225e9c">01</text>
+  <g transform="translate(244 128)" class="icon" color="#2869ad" aria-hidden="true">
+    <path d="M3 2h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-6 4v-4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M6 8h12M6 12h8"/>
+  </g>
+  <text x="52" y="179" class="label">Write a prompt</text>
+  <text x="52" y="204" class="detail">Describe the image you want.</text>
+
+  <!-- 02 Orchestration -->
+  <rect x="328" y="112" width="250" height="114" rx="16" fill="#f1eaff" stroke="#a48bd0" stroke-width="1.5"/>
+  <rect x="344" y="127" width="34" height="26" rx="8" fill="#e5d9fa"/>
+  <text x="361" y="145" class="step" fill="#6842a1">02</text>
+  <g transform="translate(536 128)" class="icon" color="#7044a9" aria-hidden="true">
+    <rect x="3" y="2" width="18" height="21" rx="3"/><path d="M8 8h8M8 13h8M8 18h5"/>
+  </g>
+  <text x="344" y="179" class="label">Draft an Agent plan</text>
+  <text x="344" y="204" class="detail">Propose an image model.</text>
+
+  <!-- 03 Validation -->
+  <rect x="620" y="112" width="250" height="114" rx="16" fill="#fff2d8" stroke="#cf9a45" stroke-width="1.5"/>
+  <rect x="636" y="127" width="34" height="26" rx="8" fill="#ffe3ad"/>
+  <text x="653" y="145" class="step" fill="#78490d">03</text>
+  <g transform="translate(828 128)" class="icon" color="#99631e" aria-hidden="true">
+    <path d="M12 1l9 4v5c0 6-4 10-9 13-5-3-9-7-9-13V5l9-4Z"/><path d="m8 12 3 3 5-6"/>
+  </g>
+  <text x="636" y="179" class="label">Validate the model</text>
+  <text x="636" y="204" class="detail">Check the allowlist and pin it.</text>
+
+  <!-- 04 Review -->
+  <rect x="912" y="112" width="252" height="114" rx="16" fill="#fff2d8" stroke="#cf9a45" stroke-width="1.5"/>
+  <rect x="928" y="127" width="34" height="26" rx="8" fill="#ffe3ad"/>
+  <text x="945" y="145" class="step" fill="#78490d">04</text>
+  <g transform="translate(1122 128)" class="icon" color="#99631e" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/>
+  </g>
+  <text x="928" y="179" class="label">Approve the plan</text>
+  <text x="928" y="204" class="detail">Muse verifies the pinned target.</text>
+  <text x="1060" y="260" font-size="15" font-weight="650" fill="#78490d">If approved</text>
+
+  <!-- 05 fal execution -->
+  <rect x="912" y="286" width="252" height="114" rx="16" fill="#e3f6eb" stroke="#66a88d" stroke-width="1.5"/>
+  <rect x="928" y="301" width="34" height="26" rx="8" fill="#caebd9"/>
+  <text x="945" y="319" class="step" fill="#22684e">05</text>
+  <g transform="translate(1122 302)" class="icon" color="#34785d" aria-hidden="true">
+    <path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4L12 1Z"/>
+  </g>
+  <text x="928" y="353" class="label">Generate or edit</text>
+  <text x="928" y="378" class="detail">fal runs the approved model.</text>
+
+  <!-- 06 Inline result -->
+  <rect x="620" y="286" width="250" height="114" rx="16" fill="#e8f2ff" stroke="#709ed1" stroke-width="1.5"/>
+  <rect x="636" y="301" width="34" height="26" rx="8" fill="#d1e5ff"/>
+  <text x="653" y="319" class="step" fill="#225e9c">06</text>
+  <g transform="translate(828 302)" class="icon" color="#2869ad" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 19 6-5 4 3 4-6 4 6"/>
+  </g>
+  <text x="636" y="353" class="label">Render the result</text>
+  <text x="636" y="378" class="detail">Poll and show the image inline.</text>
+
+  <!-- 07 Follow-up -->
+  <rect x="328" y="286" width="250" height="114" rx="16" fill="#e8f2ff" stroke="#709ed1" stroke-width="1.5"/>
+  <rect x="344" y="301" width="34" height="26" rx="8" fill="#d1e5ff"/>
+  <text x="361" y="319" class="step" fill="#225e9c">07</text>
+  <g transform="translate(536 302)" class="icon" color="#2869ad" aria-hidden="true">
+    <path d="M4 1v10a6 6 0 0 0 6 6h10m-5-5 5 5-5 5"/>
+  </g>
+  <text x="344" y="353" class="label">Ask for a refinement</text>
+  <text x="344" y="378" class="detail">Keep the same conversation.</text>
+
+  <!-- Context loop -->
+  <rect x="36" y="286" width="250" height="114" rx="16" fill="#edf1f6" stroke="#9eaebf" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="52" y="323" font-size="13" font-weight="750" letter-spacing="1.25px" fill="#52667c">FOLLOW-UP CONTEXT</text>
+  <text x="52" y="353" class="label">Prior image artifact</text>
+  <text x="52" y="378" class="detail">Attach its ID to the new prompt.</text>
+
+  <text x="38" y="426" font-size="15" fill="#475569">A rejected approval or an unverifiable target stops the run.</text>
+</svg>

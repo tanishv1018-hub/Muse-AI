@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 438" width="1200" height="438" role="img" aria-labelledby="title desc">
+  <title id="title">Muse system architecture</title>
+  <desc id="desc">The creator uses the Next.js and React frontend, which stores conversation history in browser-local storage. Reviewer authentication validates the session and origin before the server API calls the fal Agent SDK. The SDK uses approved generation or editing models. Status and image URLs flow back through the API to the frontend.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .title { font-size: 31px; font-weight: 750; fill: #102039; }
+      .subtitle { font-size: 16px; fill: #475569; }
+      .label { font-size: 20px; font-weight: 720; fill: #14233a; }
+      .detail { font-size: 16px; fill: #3d4c64; }
+      .tag { font-size: 13px; font-weight: 750; letter-spacing: 1.25px; }
+      .note { font-size: 15px; fill: #475569; }
+      .wire { fill: none; stroke: #586e89; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+      .return { fill: none; stroke: #7846c0; stroke-width: 2.4; stroke-dasharray: 6 5; stroke-linejoin: round; stroke-linecap: round; }
+      .icon { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#586e89" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="return-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#7846c0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="436" rx="24" fill="#f8fafc" stroke="#aebdce" stroke-width="2"/>
+  <text x="38" y="47" class="title">Muse architecture</text>
+  <text x="38" y="74" class="subtitle">Browser studio, authenticated server routes, and fal image execution</text>
+
+  <!-- Request and response paths -->
+  <g aria-hidden="true">
+    <path class="wire" d="M164 217H206" marker-end="url(#arrow)"/>
+    <path class="wire" d="M409 202H453" marker-end="url(#arrow)"/>
+    <path class="wire" d="M616 202H663" marker-end="url(#arrow)"/>
+    <path class="wire" d="M829 202H862V149H906" marker-end="url(#arrow)"/>
+    <path class="wire" d="M862 202V290H906" marker-end="url(#arrow)"/>
+    <path class="return" d="M907 178H880V240H832" marker-end="url(#return-arrow)"/>
+    <path class="return" d="M907 322H880V240"/>
+    <path class="return" d="M666 240H619" marker-end="url(#return-arrow)"/>
+    <path class="return" d="M456 240H412" marker-end="url(#return-arrow)"/>
+    <path class="wire" d="M536 149V172" marker-end="url(#arrow)"/>
+    <path class="wire" d="M310 270V322" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Creator -->
+  <rect x="38" y="174" width="126" height="95" rx="16" fill="#ffffff" stroke="#9dadc0" stroke-width="1.5"/>
+  <g transform="translate(54 189)" class="icon" color="#536982" aria-hidden="true">
+    <circle cx="10" cy="5" r="3.5"/><path d="M3 16v-2a7 5 0 0 1 14 0v2"/>
+  </g>
+  <text x="54" y="227" class="label">Creator</text>
+  <text x="54" y="249" class="detail">Prompt or edit</text>
+
+  <!-- Browser -->
+  <rect x="208" y="174" width="201" height="95" rx="16" fill="#e8f2ff" stroke="#709ed1" stroke-width="1.5"/>
+  <text x="226" y="199" class="tag" fill="#225e9c">FRONTEND</text>
+  <g transform="translate(365 186)" class="icon" color="#2869ad" aria-hidden="true">
+    <rect x="1" y="3" width="20" height="15" rx="2"/><path d="M1 8h20M5 5.5h.1M8 5.5h.1"/>
+  </g>
+  <text x="226" y="225" class="label">Next.js / React</text>
+  <text x="226" y="249" class="detail">Studio and results</text>
+
+  <!-- Authentication and server -->
+  <rect x="425" y="93" width="222" height="56" rx="13" fill="#fff2d8" stroke="#cf9a45" stroke-width="1.5"/>
+  <text x="443" y="116" font-size="16" font-weight="720" fill="#633c0a">Reviewer authentication</text>
+  <text x="443" y="136" class="note" style="fill:#714811">Session and origin checks</text>
+
+  <rect x="456" y="174" width="160" height="95" rx="16" fill="#f1eaff" stroke="#a48bd0" stroke-width="1.5"/>
+  <text x="474" y="199" class="tag" fill="#6842a1">BACKEND</text>
+  <text x="474" y="225" class="label">Server API</text>
+  <text x="474" y="249" class="detail">Checks approval</text>
+
+  <rect x="666" y="174" width="163" height="95" rx="16" fill="#f1eaff" stroke="#a48bd0" stroke-width="1.5"/>
+  <text x="684" y="199" class="tag" fill="#6842a1">ORCHESTRATION</text>
+  <text x="684" y="225" class="label">fal Agent SDK</text>
+  <text x="684" y="249" class="detail">Plans and polling</text>
+
+  <!-- fal model groups -->
+  <rect x="907" y="100" width="255" height="101" rx="16" fill="#e3f6eb" stroke="#66a88d" stroke-width="1.5"/>
+  <text x="925" y="125" class="tag" fill="#22684e">APPROVED GENERATION</text>
+  <text x="925" y="153" class="label">FLUX Schnell / Dev</text>
+  <text x="925" y="179" class="detail">Nano Banana 2.1, GPT Image 2</text>
+
+  <rect x="907" y="258" width="255" height="101" rx="16" fill="#e3f6eb" stroke="#66a88d" stroke-width="1.5"/>
+  <text x="925" y="283" class="tag" fill="#22684e">APPROVED EDITING</text>
+  <text x="925" y="310" class="label">Nano Banana 2.1 Edit</text>
+  <text x="925" y="336" class="detail">GPT Image 2 Edit</text>
+
+  <!-- Local history and arrow key -->
+  <rect x="208" y="324" width="237" height="75" rx="15" fill="#edf1f6" stroke="#a2afbe" stroke-width="1.5"/>
+  <g transform="translate(222 342)" class="icon" color="#4d627c" aria-hidden="true">
+    <ellipse cx="10" cy="4" rx="8" ry="3"/><path d="M2 4v12c0 4 16 4 16 0V4M2 10c0 4 16 4 16 0"/>
+  </g>
+  <text x="254" y="351" class="label">Local chat history</text>
+  <text x="254" y="375" class="detail">Browser storage</text>
+
+  <path class="wire" d="M516 346h34" marker-end="url(#arrow)" aria-hidden="true"/>
+  <text x="562" y="351" class="note">Requests to fal</text>
+  <path class="return" d="M550 378h-34" marker-end="url(#return-arrow)" aria-hidden="true"/>
+  <text x="562" y="383" class="note">Status and image URLs return to the studio</text>
+</svg>

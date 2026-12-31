@@ -25,45 +25,11 @@ Muse turns a prompt into an image you can keep editing in the same conversation.
 
 **Stack** — Node.js 24, Next.js 16 App Router, React 19, TypeScript, and `@fal-ai/client@1.11.0-alpha.4`.
 
-```mermaid
-flowchart TB
-    subgraph Browser
-        Studio["Next.js studio"]
-        History["Browser-local conversation history"]
-        Studio <-->|Read and save threads| History
-    end
-
-    subgraph "Next.js server"
-        Auth["Reviewer authentication"]
-        Routes["Server API routes"]
-        SDK["fal Agent SDK"]
-        Auth -->|Checks session and origin| Routes
-        Routes --> SDK
-    end
-
-    Studio -->|Sign in| Auth
-    Studio <-->|Agent requests and results| Routes
-    SDK --> Generate["Approved generation models<br/>FLUX Schnell, FLUX Dev, Nano Banana 2.1, GPT Image 2"]
-    SDK --> Edit["Approved editing models<br/>Nano Banana 2.1 Edit, GPT Image 2 Edit"]
-```
+![Muse architecture, showing the Next.js frontend, reviewer authentication, server API, fal Agent SDK, approved models, browser-local history, and the result path back to the studio](docs/diagrams/architecture.svg)
 
 ## Agent workflow
 
-```mermaid
-flowchart TD
-    Prompt["User submits a prompt"] --> Draft["Agent drafts a one-step image plan"]
-    Draft --> Model{"Proposed model on the V1 allowlist?"}
-    Model -->|No| Block["Block the run"]
-    Model -->|Yes| Pin["Pin the endpoint and request a checkpoint"]
-    Pin --> Review{"User approves?"}
-    Review -->|No| Stop["Decline the run"]
-    Review -->|Yes| Check{"Server can verify the pinned target?"}
-    Check -->|No| Block
-    Check -->|Yes| Run["Generate or edit one image"]
-    Run --> Result["Poll by response ID and render the result"]
-    Result --> Followup["Follow-up carries the conversation and prior image artifact"]
-    Followup --> Draft
-```
+![Muse workflow, showing how a prompt becomes a validated Agent plan, an approved image result, and a refinement that references the previous image artifact](docs/diagrams/workflow.svg)
 
 ### Technical decisions
 
