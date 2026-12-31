@@ -2,20 +2,20 @@
 
 ## User problem
 
-A creator may know how an image should feel and still struggle to write a first prompt or describe a precise revision. The harder part often comes after generation. A change like “make the mug blue” should preserve the subject and composition. Muse makes that loop visible in one conversation, with the original beside each revision in the thread.
+Creators often know what they want to change in an image without knowing how to phrase the first prompt. Small edits should preserve the parts that already work. Muse keeps the prompt, original image, and revisions in the same conversation so the creator can see what changed.
 
 ## V1 priorities
 
-I prioritized getting to a first image, making one targeted edit, and recovering the thread. Editable starters reduce the blank-page problem. Inline images and short refinement actions give users a place to judge each result. A local reference preview shows what will be attached before a user chooses to send it. The reviewer can also try the interface in demo mode without spending credits.
+The first version focuses on one complete loop: generate an image, make a targeted edit, and reopen the conversation later. Editable starters help users get going. Inline results make edits easy to compare, and a local reference preview shows what the user selected before sending it. Demo mode lets reviewers try the interface without spending credits.
 
 ## Technical decisions
 
-I used a single Next.js app so reviewer sessions, fal credentials, and Agent requests share a server boundary. Muse uses the fal Agent SDK to pin the media endpoint in a one-step plan and check the approval target. Separate polling and mutation limits let a slow job continue without consuming the generation budget for requests. Response IDs support observation after an interruption, and reusing a mutation key helps recover an uncertain submission.
+Next.js keeps reviewer sessions, the fal credential, and Agent requests on the server. Muse pins an approved endpoint in a one-step plan and checks the approval target before execution. Polling has a separate limit from generation requests. A response ID lets the app resume checking an existing run, and a retry can reuse the original request key.
 
-## V1 versus V2
+## V1 and V2 trade-offs
 
-Browser-local history made it possible to ship a complete creative loop with limited infrastructure. It stays on one browser, and provider media URLs may expire. Durable assets are the first V2 priority because users need earlier results to keep editing. Cropping follows so they can control reference inputs. Per-user ownership and credit limits come before expanding to higher-cost media such as video.
+Browser-local history was enough for a single-reviewer prototype. It stays on one device, and fal media links can expire. Durable storage comes first in V2 so users can return to previous work. Cropping follows to give users more control over reference images. Per-user ownership and credit limits come before adding video.
 
-## Key learnings
+## What the tests showed
 
-Agent discovery, plan approval, and media execution each needed separate verification. fal reported one FLUX Schnell generation and one Nano Banana 2.1 Edit. The edit referenced the generated mug and preserved the scene while changing its color. Browser replay let me verify the review and history interactions without repeating paid operations. The local upload preview works. Uploading a new file to fal and editing it live remains unverified.
+Agent access, an approved plan, and a returned image needed separate checks. In the live browser test, FLUX Schnell generated a winter cabin. A follow-up added northern lights while keeping the cabin and composition. Replay covered the interface without running inference again. The browser reference preview was tested locally. Live editing of a newly uploaded image remains unverified.
